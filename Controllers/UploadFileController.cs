@@ -16,8 +16,9 @@ namespace UploadFile.Controllers
         }
 
         [HttpPost("upload")]
-
-        public async Task<IActionResult> Upload(FormFile formFile)
+        [RequestSizeLimit(1_100_000_000)] 
+        [RequestFormLimits(MultipartBodyLengthLimit = 1_100_000_000)]
+        public async Task<IActionResult> Upload([FromForm] IFormFile formFile)
         {
             var up = await _uploadFile.UploadAsync(formFile);
 
@@ -32,13 +33,20 @@ namespace UploadFile.Controllers
 
         public async Task<IActionResult> Download(Guid id)
         {
-            var download = await _uploadFile.DownloadAsync(id);
-
-            if (download is null)
+            try
             {
-                return StatusCode(400, download);
+                var download = await _uploadFile.DownloadAsync(id) as Models.File;
+
+                if (download is null)
+                {
+                    return StatusCode(400, download is null? new { message = "Sikertelen letöltés"} : download);
+                }
+                return File(download.FileData, download.ContenType, download.FileName);
             }
-            return StatusCode(200, download);
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message, innererror = ex.InnerException.Message });
+            }
         }
     }
 }

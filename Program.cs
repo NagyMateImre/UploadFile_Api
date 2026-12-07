@@ -1,6 +1,8 @@
 
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using UploadFile.Models;
+using UploadFile.Services;
 using UploadFile.Services.Interfaces;
 
 namespace UploadFile
@@ -16,7 +18,7 @@ namespace UploadFile
             );
 
             builder.Services.AddScoped<MemoryStream>();
-            builder.Services.AddScoped<IUploadFile>();
+            builder.Services.AddScoped<IUploadFile,UploadFiles>();
             // Add services to the container.
 
             builder.Services.AddControllers();
@@ -29,6 +31,7 @@ namespace UploadFile
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();

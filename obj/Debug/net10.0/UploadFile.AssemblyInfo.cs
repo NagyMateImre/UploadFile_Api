@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UploadFile")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78655ed30f92a86767e5a322492c403755564c5b")]
 [assembly: System.Reflection.AssemblyProductAttribute("UploadFile")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UploadFile")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

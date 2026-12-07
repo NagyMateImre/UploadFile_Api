@@ -151,3 +151,4 @@ C:\Users\NagyMI\source\repos\UploadFile\UploadFile\obj\Debug\net10.0\refint\Uplo
 C:\Users\NagyMI\source\repos\UploadFile\UploadFile\obj\Debug\net10.0\UploadFile.pdb
 C:\Users\NagyMI\source\repos\UploadFile\UploadFile\obj\Debug\net10.0\UploadFile.genruntimeconfig.cache
 C:\Users\NagyMI\source\repos\UploadFile\UploadFile\obj\Debug\net10.0\ref\UploadFile.dll
+C:\Users\NagyMI\source\repos\UploadFile\UploadFile\obj\Debug\net10.0\UploadFile.sourcelink.json
